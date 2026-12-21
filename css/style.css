@@ -38,6 +38,17 @@
   box-sizing: border-box;
 }
 
+/* Global word wrapping: never split a word, number or URL mid-word */
+html, body {
+  word-break: normal;
+  overflow-wrap: normal;
+  word-wrap: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+  line-break: strict;
+}
+
 /* Scaled down global font size so 100% zoom looks sleek and professional */
 html {
   font-size: 13px;
