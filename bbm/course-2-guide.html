@@ -310,12 +310,12 @@ figure.vz figcaption{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(
     --ink:#191714; --ink2:#3c372e; --ink3:#6d6659; --ink4:#968d7e;
     --rule:#e7e0d3; --rule2:#d5cbb7;
   }
-  html{ -webkit-text-size-adjust:100%; }
-  html{ font-size:17px; line-height:1.82; }
-  body{ font-size:17px; line-height:1.82; background:var(--paper); }
+  html{ -webkit-text-size-adjust:100%; font-size:17px; line-height:1.82; }
+  body{ font-size:17px; line-height:1.82; background:var(--paper); padding-bottom:22px; }
   .page, .page p, .page-body p, main p{ font-size:17px; line-height:1.82; }
   .page .drop{ font-size:1.02em; }
 
+  /* full-width text column — no gutter reserved */
   .page{ max-width:none; padding:0 17px; }
   .page-body{ display:block; }
 
@@ -359,7 +359,6 @@ figure.vz figcaption{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(
 
   /* ---- prose ---- */
   p{ margin:0 0 1.2em; }
-  .drop{ font-size:1.02em; }
   .orn{ margin:.9em 0; }
 
   /* ---- figures ---- */
@@ -385,37 +384,38 @@ figure.vz figcaption{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(
   /* ---- footer ---- */
   footer{ margin-top:34px; padding-top:18px; border-top:1px solid var(--rule); font-size:12.5px; }
 
-  /* ---- floating tools: horizontal bar at the bottom, never over the text ---- */
+  /* ---- floating tools: same bottom-right spot as desktop ----
+     The buttons sit BEHIND the text (low z-index) so a word is never
+     hidden by them; the icons stay visible in the page margin. */
   .tools{
     position:fixed;
-    left:0; right:0; bottom:0; transform:none;
-    width:100%; height:auto;
-    flex-direction:row !important; align-items:center !important; justify-content:center;
-    gap:6px; padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));
-    border-radius:0; border:0; border-top:1px solid var(--rule2);
-    background:rgba(252,251,247,.96); backdrop-filter:blur(10px);
-    box-shadow:0 -2px 14px rgba(25,23,20,.07);
+    right:3px; bottom:8px;
+    width:auto; height:auto;
+    flex-direction:column !important; align-items:center !important;
+    gap:3px; padding:0; border:0; border-radius:0;
+    background:transparent; backdrop-filter:none; box-shadow:none;
+    z-index:1; opacity:.5;
   }
   .tools button{
-    width:36px !important; min-width:36px !important; height:36px !important;
-    border-radius:10px !important;
-    background:var(--paper2) !important; border:0;
-    color:var(--ink3); font-size:12px;
+    width:21px !important; min-width:21px !important; height:21px !important;
+    border-radius:6px !important;
+    background:var(--paper2) !important;
+    border:1px solid var(--rule2);
+    color:var(--ink3); font-size:8px;
+    box-shadow:none;
   }
-  .tools button.fs{ font-size:11px; }
-  .tools button svg{ width:16px; height:16px; }
+  .tools button.fs{ font-size:7.5px; }
+  .tools button svg{ width:11px; height:11px; }
   .tools button:hover{ background:#fff !important; color:var(--red); }
-  /* keep the last paragraph clear of the bar */
-  body{ padding-bottom:78px; }
+  body{ padding-bottom:22px; }
 }
 
-/* very small phones */
 @media (max-width: 380px){
   html{ font-size:16px; }
   body{ font-size:16px; }
   .page{ padding:0 14px; }
   .idx li{ font-size:14.5px; }
-  .tools button{ width:28px; min-width:28px; height:28px; }
+  .tools button{ width:22px !important; min-width:22px !important; height:22px !important; }
 }
 </style>
 </head>
