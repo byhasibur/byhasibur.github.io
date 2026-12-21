@@ -300,6 +300,134 @@ figure.vz figcaption{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(
   section.ch{break-inside:avoid}
   .rv{opacity:1;transform:none}
 }
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Focus state for better mobile accessibility */
+a:focus, button:focus {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Mobile optimized overrides - inject just before </style> */
+@media (max-width: 620px) {
+  :root {
+    --paper: #fafcf0;           /* slight off-white for readability */
+    --paper2: #f4ebe5;
+    --ink: #1a1a1a;             /* slightly darker for contrast */
+    --ink2: #3a3a3c;
+    --ink3: #6b6b70;
+    --ink4: #8c8c95;
+    --rule: #e0e0e0;
+    --rule2: #d0d0d5;
+    --red: #a33a22;
+  }
+  body {
+    margin: 0;
+    padding: 0 16px 24px;
+    font-size: 16px;              /* base font size */
+    line-height: 1.75;
+    color: var(--ink2);
+  }
+  .wrap {
+    max-width: none;              /* full width on mobile */
+    padding: 0;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    margin: 0 0 .5em;
+    letter-spacing: -0.02em;
+  }
+  h1 span {
+    display: block;
+    font-size: .7em;
+    margin-top: .3em;
+  }
+  h2, h3 {
+    margin: 1.5em 0 1em;
+    font-size: 1.3em;
+  }
+  p {
+    margin: 0 0 1.2em;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+  }
+  .drop, .orn {
+    margin: .5em 0 1em;
+  }
+  .vz {
+    margin: 1.5em 0;
+  }
+  .vz-t {
+    font-size: 13px;
+    margin: .3em 0 1em;
+    color: var(--ink4);
+  }
+  .box {
+    border: 1px solid var(--rule2);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--paper);
+  }
+  .go {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  .en {
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .en a {
+    color: var(--ink3);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .en a:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+  footer {
+    margin-top: 32px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  footer a {
+    color: var(--ink3);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule2);
+  }
+  footer a:hover {
+    color: var(--red);
+    border-color: var(--red);
+  }
+  /* figure boxes become cards */
+  .card {
+    border: 1px solid var(--rule2);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+    background: var(--paper);
+  }
+  /* TOC mobile */
+  .idx {
+    margin: 1em 0;
+  }
+  /* Fixed corner buttons stay but adapt */
+  .tools button {
+    width: 32px;
+    height: 32px;
+    margin: 4px 0;
+  }
+}
+
 </style>
 </head>
 <body>
