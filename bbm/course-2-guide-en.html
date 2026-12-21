@@ -300,6 +300,121 @@ figure.vz figcaption{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(
   section.ch{break-inside:avoid}
   .rv{opacity:1;transform:none}
 }
+
+/* ================= mobile reading layout ================= */
+@media (max-width: 700px){
+  :root{
+    --paper:#fcfbf7; --paper2:#f5f0e6;
+    --ink:#191714; --ink2:#3c372e; --ink3:#6d6659; --ink4:#968d7e;
+    --rule:#e7e0d3; --rule2:#d5cbb7;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  html{ font-size:17px; line-height:1.82; }
+  body{ font-size:17px; line-height:1.82; background:var(--paper); }
+  .page, .page p, .page-body p, main p{ font-size:17px; line-height:1.82; }
+  .page .drop{ font-size:1.02em; }
+
+  .page{ max-width:none; padding:0 17px; }
+  .page-body{ display:block; }
+
+  /* ---- cover ---- */
+  header.cover{ padding:26px 0 18px; }
+  header.cover h1{ font-size:clamp(28px,7.8vw,36px); line-height:1.26; letter-spacing:-.015em; }
+  header.cover h1 span{ font-size:.5em; margin-top:.4em; }
+  header.cover .lead{
+    font-size:16px; line-height:1.85; padding-left:15px;
+    border-left:2px solid var(--red);
+  }
+  header.cover .small{ display:none; }
+
+  /* ---- top course strip ---- */
+  .ctop{
+    padding:24px 0 0; margin-bottom:-16px;
+    gap:5px 13px; font-size:10px; line-height:1.55;
+  }
+  .ctop a,.ctop span{ font-size:10px; }
+
+  /* ---- table of contents ---- */
+  details.idx,.idx{
+    border:1px solid var(--rule); border-radius:16px;
+    margin:0 0 24px; padding:0 16px; background:var(--paper2);
+  }
+  .idx summary{
+    padding:14px 0; font-size:11px; letter-spacing:.2em;
+    text-transform:uppercase; font-weight:600; color:var(--ink3);
+  }
+  .idx ol{ margin:0; padding:0 0 14px 20px; }
+  .idx li{ margin:.5em 0; line-height:1.62; font-size:15.5px; }
+  .idx li a{ color:var(--ink2); text-decoration:none; }
+  .idx li a:hover{ color:var(--red); }
+
+  /* ---- headings ---- */
+  h2{
+    font-size:clamp(23px,6.1vw,29px); line-height:1.32; letter-spacing:-.012em;
+    margin:1.9em 0 .5em;
+  }
+  h3{ font-size:1.06em; line-height:1.45; margin:1.6em 0 .4em; color:var(--ink); }
+
+  /* ---- prose ---- */
+  p{ margin:0 0 1.2em; }
+  .drop{ font-size:1.02em; }
+  .orn{ margin:.9em 0; }
+
+  /* ---- figures ---- */
+  .vz{ margin:1.9em 0; }
+  .vz-t{
+    font-size:10.5px; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--ink4); margin-bottom:.75em; text-align:center;
+  }
+  .box{
+    border:1px solid var(--rule); border-radius:14px;
+    padding:12px 9px; background:#fff;
+    box-shadow:0 1px 3px rgba(25,23,20,.05);
+  }
+  .box svg{ max-width:100%; height:auto; display:block; margin:0 auto; }
+  figure.vz figcaption{
+    font-size:12.5px; line-height:1.8; color:var(--ink3);
+    margin-top:.9em; text-align:center;
+  }
+
+  /* ---- english strip ---- */
+  .en{ font-size:13.5px; line-height:1.7; margin:20px 0; }
+
+  /* ---- footer ---- */
+  footer{ margin-top:34px; padding-top:18px; border-top:1px solid var(--rule); font-size:12.5px; }
+
+  /* ---- floating tools: horizontal bar at the bottom, never over the text ---- */
+  .tools{
+    position:fixed;
+    left:0; right:0; bottom:0; transform:none;
+    width:100%; height:auto;
+    flex-direction:row !important; align-items:center !important; justify-content:center;
+    gap:6px; padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));
+    border-radius:0; border:0; border-top:1px solid var(--rule2);
+    background:rgba(252,251,247,.96); backdrop-filter:blur(10px);
+    box-shadow:0 -2px 14px rgba(25,23,20,.07);
+  }
+  .tools button{
+    width:36px !important; min-width:36px !important; height:36px !important;
+    border-radius:10px !important;
+    background:var(--paper2) !important; border:0;
+    color:var(--ink3); font-size:12px;
+  }
+  .tools button.fs{ font-size:11px; }
+  .tools button svg{ width:16px; height:16px; }
+  .tools button:hover{ background:#fff !important; color:var(--red); }
+  /* keep the last paragraph clear of the bar */
+  body{ padding-bottom:78px; }
+}
+
+/* very small phones */
+@media (max-width: 380px){
+  html{ font-size:16px; }
+  body{ font-size:16px; }
+  .page{ padding:0 14px; }
+  .idx li{ font-size:14.5px; }
+  .tools button{ width:28px; min-width:28px; height:28px; }
+}
 </style>
 </head>
 <body>
